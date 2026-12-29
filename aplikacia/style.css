@@ -1,5 +1,5 @@
-@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(geist-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
-@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(geist-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(../assets/geist-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(../assets/geist-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
 :root{--bg:#fff;--fg:#16191c;--muted:#59636a;--line:#e3e7e9;--soft:#f5f7f7;--acc:#1f6f78;--accs:#e7f1f2;--on:#fff;--axis:#2b3a42;--plane:#2f8c97;--bad:#a13d2d;--good:#2c6e49;color-scheme:light;font-size:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121516;--fg:#e8ecee;--muted:#9ba6ac;--line:#2a3033;--soft:#1a1e20;--acc:#7cc3ca;--accs:#1c2f32;--on:#0f1a1b;--axis:#d5dde0;--plane:#69bcc5;--bad:#ec9484;--good:#86cba2;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#121516;--fg:#e8ecee;--muted:#9ba6ac;--line:#2a3033;--soft:#1a1e20;--acc:#7cc3ca;--accs:#1c2f32;--on:#0f1a1b;--axis:#d5dde0;--plane:#69bcc5;--bad:#ec9484;--good:#86cba2;color-scheme:dark}
@@ -9,6 +9,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font:400 1rem/1.5 Geist,system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
 h1{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:.6rem}
+h1 a{display:flex;align-items:center;gap:.6rem;min-height:44px;color:inherit;text-decoration:none}
 h1 svg{width:32px;height:32px;fill:none;stroke-linejoin:round;stroke-linecap:round}
 .l1{fill:var(--fg);stroke:var(--fg);stroke-width:3}.l2{stroke:var(--acc);stroke-width:4}.l3{stroke:var(--acc);stroke-width:2}
 h2{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}

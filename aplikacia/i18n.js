@@ -70,4 +70,4 @@ const SOURCES = [
   ['J. P. Goss: Point group symmetry, Newcastle University', 'https://www.staff.ncl.ac.uk/j.p.goss/symmetry/']
 ];
 const MORE = ['Stručný prehľad záväzných názvosloví v chémii, SNK IUPAC, 2024', 'https://schems.sk/wp-content/uploads/KompletNazvosloviePrint.pdf'];
-if (typeof module !== 'undefined') module.exports = { T, EL, LIG, SOURCES };
+if (typeof module !== 'undefined') module.exports = { T, EL, LIG, SOURCES, MORE };

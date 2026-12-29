@@ -13,15 +13,16 @@
   const opSym = o => { const t = Sym.kind(o); return t === 'E' || t === 'i' ? t : t === 's' ? 'σ' + sfx('s', o.sfx || '') : `${t}<sub>${o.n}</sub>${o.sfx || ''}${kk(o, t) > 1 ? `<sup>${kk(o, t)}</sup>` : ''}`; };
   const TABS = ['prvky', 'lewis', 'nazvy', 'urcenie', 'vibracie'], ROM = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
-  let list = [], LIB = 0, NL = 0, L = store('lang'), t, li, m, s; const cache = new Map();
+  let list = [], LIB = 0, NL = 0, L = (/[?&]jazyk=(sk|cs)\b/.exec(location.search) || [])[1] || store('lang'), t, li, m, s; const cache = new Map();
   if (L !== 'sk' && L !== 'cs') L = /^cs/i.test(navigator.language || '') ? 'cs' : 'sk';
-  const S = { mol: 'amoniak', tab: 'prvky', row: -1, el: 0, total: null, hist: [], step: 0, msg: '', wrong: 0, solved: store('solved') || [], ...(store('last') || {}) };
+  const S = { mol: 'voda', tab: 'prvky', row: -1, el: 0, total: null, hist: [], step: 0, msg: '', wrong: 0, solved: store('solved') || [], ...(store('last') || {}) };
   const F = { q: '', c: '', g: '' }, W = { k: 0, oct: false, dots: !!store('dots') };
   if (!Array.isArray(S.solved)) S.solved = [];
   const sym = x => { if (!cache.has(x)) cache.set(x, Sym.analyze(x.a, x.tol || .02)); return cache.get(x); };
   const name = (x, l = L) => x[l] ? x[l][0] : x.name;
   const say = h => { $('say').innerHTML = h; };
-  const save = () => store('last', { mol: S.mol, tab: S.tab });
+  const save = () => { store('last', { mol: S.mol, tab: S.tab }); history.replaceState(null, '', '#' + S.tab + (S.mol === 'vlastna' ? '' : '/' + S.mol)); };
+  const fromUrl = () => { const [a, b] = location.hash.slice(1).split('/'); return { tab: TABS.includes(a) ? a : null, id: list.some(x => x.id === b) ? b : null }; }; // #karta/molekula
 
   /* ---------- zoznam molekúl ---------- */
   const norm = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -44,7 +45,7 @@
   const mark = scroll => { let b; $('items').querySelectorAll('button[data-id]').forEach(x => { if (x.dataset.id === S.mol) { x.setAttribute('aria-current', 'true'); b = x; } else x.removeAttribute('aria-current'); }); if (b && scroll && $('list').offsetParent) { const p = $('items'), y = b.offsetTop - p.offsetTop; if (y < p.scrollTop || y > p.scrollTop + p.clientHeight - 60) p.scrollTop = y - p.clientHeight / 3; } };
   function filters() {
     const cnt = k => list.reduce((o, x) => { o[x[k]] = (o[x[k]] || 0) + 1; return o; }, {}), c = cnt('c'), g = cnt('g');
-    const key = x => { const r = /^(.)(\d*|∞)(.*)$/.exec(x); return [/^[TOI]/.test(x) ? 9 : r[2] === '∞' ? 8 : 'CSD'.indexOf(r[1]), +r[2] || 0, r[3]]; }, cmp = (a, b) => { const p = key(a), q = key(b); return p[0] - q[0] || p[1] - q[1] || (p[2] < q[2] ? -1 : 1); };
+    const key = x => { const r = /^(.)(∞|\d*)(.*)$/.exec(x); return [/^[TOI]/.test(x) ? 9 : r[2] === '∞' ? 8 : 'CSD'.indexOf(r[1]), +r[2] || 0, r[3]]; }, cmp = (a, b) => { const p = key(a), q = key(b); return p[0] - q[0] || p[1] - q[1] || (p[2] < q[2] ? -1 : 1); };
     $('fc').innerHTML = `<option value="">${t.allC}</option>` + Object.keys(t.cat).filter(k => c[k]).map(k => `<option value="${k}">${t.cat[k]} (${c[k]})</option>`).join('');
     $('fg').innerHTML = `<option value="">${t.allG}</option>` + Object.keys(g).sort(cmp).map(k => `<option value="${k}">${k} (${g[k]})</option>`).join('');
     $('fc').value = F.c; $('fg').value = F.g;
@@ -197,7 +198,7 @@
     $('side').innerHTML = (s.ok ? '' : `<p class="bad">${t.bad}</p>`) + { prvky: elements, lewis, nazvy: names, urcenie: flow, vibracie: vibr }[S.tab](); paint();
   }
   function texts() {
-    t = T[L]; li = L === 'sk' ? 0 : 1; document.documentElement.lang = L;
+    t = T[L]; li = L === 'sk' ? 0 : 1; document.documentElement.lang = L; $('homel').href = L === 'sk' ? '../' : '../cs/'; $('homel').title = L === 'sk' ? 'Úvodná stránka' : 'Úvodní stránka';
     const tx = { about: t.about, own: t.own, home: t.home, nums: t.nums, axes: t.axes, lclose: t.close, zclose: t.close, abclose: t.close, zt: t.lw, abh: t.ab, dt: t.ownT, dp: t.ownP, ln: t.name, lx: t.coords, lt: t.tol, iok: t.calc, ino: t.close, open: `${t.mols} (${list.length})` }; for (const k in tx) $(k).textContent = tx[k];
     const al = { tabs: t.parts, q: t.searchL, fc: t.kindL, fg: t.groupL, prev: t.prev, next: t.next, zin: t.zin, zout: t.zout, c: t.canvas, stage: t.stage, list: t.mols, lang: t.lang, zoom: t.lw, ab: t.ab }; for (const k in al) $(k).setAttribute('aria-label', al[k]);
     $('q').placeholder = t.search; [...$('itol').options].forEach((o, i) => { o.textContent = t.tols[i]; });
@@ -208,7 +209,7 @@
   }
 
   /* ---------- ovládanie ---------- */
-  const route = () => { const h = location.hash.slice(1); if (TABS.includes(h) && h !== S.tab && m) { S.tab = h; S.row = -1; restart(); View.reset(); S.hist = []; S.total = s.linear ? null : s.E; render(); note(); save(); $('side').scrollTop = 0; } };
+  const route = () => { if (!m) return; const { tab: h, id } = fromUrl(); if (id && id !== S.mol) { if (h) S.tab = h; load(id); } else if (h && h !== S.tab) { S.tab = h; S.row = -1; restart(); View.reset(); S.hist = []; S.total = s.linear ? null : s.E; render(); note(); $('side').scrollTop = 0; } save(); };
   addEventListener('hashchange', route);
   const random = () => { const o = list.filter(x => x.id !== S.mol), l = o.filter(x => !S.solved.includes(x.id)), p = l.length ? l : o; load(p[Math.floor(Math.random() * p.length)].id); };
   const focusOn = q => { const x = $('side').querySelector(q); x && x.focus({ preventScroll: true }); };
@@ -271,7 +272,7 @@
     data.forEach(index); list = data; LIB = data.length; NL = data.filter(x => x.l).length; if (!$('wait').dataset.k) $('wait').hidden = true;
     const own = store('own'); if (own && Array.isArray(own.atoms)) try { addOwn({ ...ownRec(own.name, own.atoms), tol: own.tol || .1 }); } catch (e) { /* uložená molekula sa nedá použiť */ }
     if (d) { if (d.lang) L = d.lang; if (d.mol) S.mol = d.mol; if (TABS.includes(d.tab)) S.tab = d.tab; if (d.F) Object.assign(F, d.F); }
-    const h = location.hash.slice(1); if (TABS.includes(h)) S.tab = h; if (!TABS.includes(S.tab)) S.tab = 'prvky'; if (!list.some(x => x.id === S.mol)) S.mol = 'amoniak';
+    const h = fromUrl(); if (h.tab) S.tab = h.tab; if (h.id) S.mol = h.id; if (!TABS.includes(S.tab)) S.tab = 'prvky'; if (!list.some(x => x.id === S.mol)) S.mol = 'voda';
     $('q').value = F.q; texts(); load(S.mol);
     if (d && d.W) { Object.assign(W, d.W); S.step = d.step || 0; S.wrong = d.wrong || 0; render(); }
     if (d && d.f) { FI.forEach((k, i) => { $(k).value = d.f[i]; }); if (d.open) $('dlg').showModal(); }

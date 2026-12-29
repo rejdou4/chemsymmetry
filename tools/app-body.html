@@ -1,0 +1,42 @@
+<header>
+  <h1><a id="homel" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="l1" d="M28.5 10 11 20v24l17.5 10z"/><path class="l2" d="M35.5 10 53 20v24L35.5 54"/><path class="l3" d="M32 3v58"/></svg><span>ChemSymmetry</span></a></h1>
+  <nav id="tabs"></nav>
+  <div class="end"><button id="about"></button><div class="seg" id="lang" role="group"><button data-l="sk" lang="sk">SK</button><button data-l="cs" lang="cs">CZ</button></div></div>
+</header>
+<main id="main">
+  <aside class="list" id="list">
+    <div class="find">
+      <div class="row nowrap"><input id="q" type="search" autocomplete="off" spellcheck="false"><button id="lclose" class="ghost"></button></div>
+      <div class="row nowrap"><select id="fc"></select><select id="fg"></select></div>
+      <div class="row between"><span id="cnt" class="muted" role="status"></span><button id="own" class="link"></button></div>
+    </div>
+    <div class="items" id="items"></div>
+  </aside>
+  <section class="stage" id="stage">
+    <div class="pick"><button id="open"></button><button id="prev">‹</button><button id="next">›</button></div>
+    <div class="cap"><div><p id="formula"></p><p id="name"></p></div><p id="group"></p></div>
+    <div class="view"><canvas id="c" tabindex="0" role="img"></canvas><p id="wait"></p></div>
+    <p id="say" aria-live="polite"></p>
+    <div class="tools"><button id="zin">+</button><button id="zout">−</button><button id="nums" aria-pressed="false"></button><button id="axes" aria-pressed="false"></button><button id="home"></button></div>
+  </section>
+  <section class="side" id="side" tabindex="-1">
+    <h2>Molekuly v 3D</h2>
+    <p>Vyberte si molekulu a pozrite sa na jej prvky symetrie, Lewisov vzorec, názov, bodovú grupu a vibrácie.</p>
+    <noscript><p>Aplikácia potrebuje zapnutý JavaScript.</p></noscript>
+  </section>
+</main>
+<footer id="foot"></footer>
+<dialog id="zoom"><div class="row between"><h2 id="zt"></h2><button id="zclose"></button></div><div id="zbody"></div></dialog>
+<dialog id="ab"><div class="row between"><h2 id="abh"></h2><button id="abclose"></button></div><div id="abbody"></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><form method="dialog" id="form">
+  <h2 id="dt"></h2><p id="dp"></p>
+  <label for="iname" id="ln"></label><input id="iname" maxlength="60" autocomplete="off">
+  <label for="ixyz" id="lx"></label><textarea id="ixyz" rows="8" spellcheck="false" placeholder="O 0.000 0.000 0.117&#10;H 0.000 0.757 -0.469&#10;H 0.000 -0.757 -0.469"></textarea>
+  <label for="itol" id="lt"></label>
+  <select id="itol"><option value="0.03"></option><option value="0.1" selected></option><option value="0.25"></option></select>
+  <p id="ierr" class="bad" role="alert"></p>
+  <div class="row"><button id="iok" class="go" value="ok"></button><button id="ino" type="button"></button></div>
+</form></dialog>
+<script src="three.min.js"></script>
+<script src="i18n.js"></script><script src="tokens.js"></script><script src="engine.js"></script><script src="lewis.js"></script><script src="view.js"></script><script src="app.js"></script>
+</body></html>
