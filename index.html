@@ -1,12 +1,22 @@
 <!DOCTYPE html>
 <html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ChemSymmetry</title>
-<meta name="description" content="Symetria molekúl, Lewisove vzorce a chemické názvoslovie v slovenčine a češtine. 499 molekúl a iónov s 3D modelom.">
+<title>ChemSymmetry: symetria molekúl, Lewisove vzorce a názvoslovie</title>
+<meta name="description" content="ChemSymmetry je bezplatná webová aplikácia pre vysokoškolskú chémiu: bodové grupy a prvky symetrie v 3D, Lewisove vzorce, vibrácie a názvoslovie 499 molekúl a iónov v slovenčine a češtine.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="ChemSymmetry">
+<link rel="canonical" href="https://rejdou4.github.io/chemsymmetry/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rejdou4.github.io/chemsymmetry/">
+<meta property="og:image" content="https://rejdou4.github.io/chemsymmetry/icon.png">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:locale:alternate" content="cs_CZ">
 <meta property="og:title" content="ChemSymmetry">
 <meta property="og:description" content="Symetria molekúl, Lewisove vzorce a názvoslovie v slovenčine a češtine.">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ChemSymmetry","url":"https://rejdou4.github.io/chemsymmetry/","image":"https://rejdou4.github.io/chemsymmetry/icon.png","inLanguage":["sk","cs"],"applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Symetria molekúl, bodové grupy, Lewisove vzorce, vibrácie a chemické názvoslovie v slovenčine a češtine."}
+</script>
 </head><body>
 <header>
   <h1><svg viewBox="0 0 64 64" aria-hidden="true"><path class="l1" d="M28.5 10 11 20v24l17.5 10z"/><path class="l2" d="M35.5 10 53 20v24L35.5 54"/><path class="l3" d="M32 3v58"/></svg><span>ChemSymmetry</span></h1>
@@ -29,7 +39,14 @@
     <p id="say" aria-live="polite"></p>
     <div class="tools"><button id="zin">+</button><button id="zout">−</button><button id="nums" aria-pressed="false"></button><button id="axes" aria-pressed="false"></button><button id="home"></button></div>
   </section>
-  <section class="side" id="side" tabindex="-1"></section>
+  <section class="side" id="side" tabindex="-1">
+    <h2>Symetria molekúl, Lewisove vzorce a názvoslovie</h2>
+    <p>ChemSymmetry je webová aplikácia pre vysokoškolskú chémiu. Pri 499 molekulách a iónoch ukáže 3D model, prvky symetrie, bodovú grupu, tabuľku charakterov a rozklad vibrácií. Pri väčšine z nich aj Lewisov vzorec, rezonančné štruktúry a tvar podľa VSEPR.</p>
+    <p>Názvoslovie je v slovenčine aj v češtine, s vysvetlením, ako názov vzniká.</p>
+    <h3 lang="cs">Symetrie molekul, Lewisovy vzorce a názvosloví</h3>
+    <p lang="cs">Aplikace pro vysokoškolskou chemii: bodové grupy a prvky symetrie ve 3D, Lewisovy vzorce, vibrace a chemické názvosloví v češtině a slovenštině.</p>
+    <noscript><p>Aplikácia potrebuje zapnutý JavaScript.</p></noscript>
+  </section>
 </main>
 <footer id="foot"></footer>
 <dialog id="zoom"><div class="row between"><h2 id="zt"></h2><button id="zclose"></button></div><div id="zbody"></div></dialog>

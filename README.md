@@ -2,6 +2,8 @@
 
 Webová aplikácia o symetrii molekúl pre vysokoškolskú chémiu, v slovenčine a češtine.
 
+**Otvoriť aplikáciu: https://rejdou4.github.io/chemsymmetry/**
+
 - 499 molekúl a iónov s 3D modelom, prvkami symetrie a bodovou grupou
 - Lewisove vzorce, rezonančné štruktúry a tvar podľa VSEPR
 - slovenské a české názvoslovie
